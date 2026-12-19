@@ -1,0 +1,18 @@
+# 个人数据，绝不提交
+key.txt
+sync.json
+config.json
+sessions/
+logs/
+feedback/
+updates/
+
+# 依赖
+node_modules/
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+wall-cache.jpg
+fonts/
+uploads/
