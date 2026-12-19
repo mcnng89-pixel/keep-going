@@ -1,5 +1,7 @@
 # Keep Going（Win8.1 / 10 / 11）· 1 MB 的老电脑 AI 助手，却有 iOS 级液态玻璃
 
+> English: [README_EN.md](README_EN.md) · **Bringing AI to Every Computer.**
+
 ![Keep Going 界面](screenshot-main.jpg)
 
 > **极致轻量**：绿色版不到 1 MB，在老系统上完整复刻毛玻璃 / 液态玻璃观感。模型在云端，不需要显卡。
