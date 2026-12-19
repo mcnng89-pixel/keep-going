@@ -1,0 +1,7 @@
+{
+  "version": "1.5.19",
+  "build": "20261215-03",
+  "url": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.19/KeepGoing-v1.5.19.zip",
+  "setupUrl": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.19/KeepGoing-Setup-v1.5.19.zip",
+  "notes": "修复聊天区无法滚动"
+}
