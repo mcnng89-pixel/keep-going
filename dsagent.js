@@ -29,10 +29,17 @@ const PLUGIN_DIR = path.join(DIR, 'plugins');
 const MAX_OUTPUT = 12000;
 const MAX_FILE = 40000;
 
-const VERSION = '1.5.20';
-const BUILD_DATE = '2026-12-20 14:25';
-const BUILD_ID = '20261220-01';  // 版本号不变时靠这个判断新旧
+const VERSION = '1.5.21';
+const BUILD_DATE = '2026-12-20 17:25';
+const BUILD_ID = '20261220-02';  // 版本号不变时靠这个判断新旧
 const CHANGELOG = [
+  {
+    v: '1.5.21', date: '2026-12-20 17:25', tag: 'Release',
+    items: [
+      '修复：安装器启动报「并行配置不正确」（manifest 注释里含 -- 导致 XML 无效）',
+      '提醒：1.5.20 的 KeepGoing_Setup.exe 是坏的，用它请改下绿色版 zip'
+    ]
+  },
   {
     v: '1.5.20', date: '2026-12-20 14:25', tag: 'Release',
     items: [
