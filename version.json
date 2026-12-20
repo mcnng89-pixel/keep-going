@@ -1,7 +1,7 @@
 {
-  "version": "1.5.19",
-  "build": "20261215-03",
-  "url": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.19/KeepGoing-v1.5.19.zip",
-  "setupUrl": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.19/KeepGoing_Setup.exe",
-  "notes": "新安装器（C++ 原生，内含 Node 12/18 + 宣传片）"
+  "version": "1.5.20",
+  "build": "20261220-01",
+  "url": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.20/KeepGoing-v1.5.20.zip",
+  "setupUrl": "https://gitee.com/quiet-solitude/keep-going/releases/download/v1.5.20/KeepGoing_Setup.exe",
+  "notes": "修复：更新日志站内打开、历史轮数、控制台滚动、流式阅读位置"
 }

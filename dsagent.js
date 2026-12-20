@@ -29,10 +29,19 @@ const PLUGIN_DIR = path.join(DIR, 'plugins');
 const MAX_OUTPUT = 12000;
 const MAX_FILE = 40000;
 
-const VERSION = '1.5.19';
-const BUILD_DATE = '2026-12-15 12:30';
-const BUILD_ID = '20261215-03';  // 版本号不变时靠这个判断新旧
+const VERSION = '1.5.20';
+const BUILD_DATE = '2026-12-20 14:25';
+const BUILD_ID = '20261220-01';  // 版本号不变时靠这个判断新旧
 const CHANGELOG = [
+  {
+    v: '1.5.20', date: '2026-12-20 14:25', tag: 'Release',
+    items: [
+      '修复：流式输出往上翻时不再被拉回底部（只有停在底部才自动跟随）',
+      '调整：更新日志改为页内弹层，不再跳新标签，返回不丢对话',
+      '调整：对话历史显示「轮」而不是「条」',
+      '修复：右侧控制台加竖向滚动，小窗口也能看全'
+    ]
+  },
   {
     v: '1.5.19', date: '2026-12-15 12:30', tag: 'Release',
     items: [
@@ -2679,7 +2688,8 @@ const PAGE = `<!doctype html>
 
   /* ===== 右侧控制台 ===== */
   #side {
-    width: 210px; flex: 0 0 210px; overflow: hidden;
+    width: 210px; flex: 0 0 210px; overflow-y: auto; overflow-x: hidden;
+    min-height: 0;
     display: flex; flex-direction: column; gap: 12px;
     padding: 14px 12px; box-sizing: border-box;
     background: rgba(255,255,255,.16);
@@ -2994,6 +3004,7 @@ const PAGE = `<!doctype html>
 </div></div>
 
 <div id="app">
+<div id="kgClogSrc" style="display:none">__CHANGELOG__</div>
   <header>
     <button id="menu" title="对话历史">☰</button>
     <h1 id="brand" title="Keep Going" style="cursor:pointer">Keep Going<small>v__VERSION__</small></h1>
@@ -4061,7 +4072,6 @@ function api(url, opts) {
     var tc = el('div', 'tc');
     thinkEl.appendChild(th); thinkEl.appendChild(tc);
     log.appendChild(thinkEl);
-    stickBottom = true;
     scroll();
     th.onclick = function () {
       if (!thinkEl.classList.contains('done')) return;
@@ -4542,6 +4552,24 @@ function api(url, opts) {
     });
   };
 
+  window.kgChangelog = function () {
+    var src = document.getElementById('kgClogSrc');
+    var mask = document.createElement('div');
+    mask.className = 'kg-notice-mask';
+    var box = document.createElement('div');
+    box.className = 'sbox';
+    box.innerHTML = '<button class="closex" id="kgClogX" title="关闭">✕</button>' +
+      '<h2>更新日志</h2>' +
+      '<div class="sub">当前版本与历史更新记录</div>' +
+      '<div id="clog" class="on" style="max-height:56vh;overflow:auto;background:transparent;border:0"></div>';
+    mask.appendChild(box);
+    document.body.appendChild(mask);
+    mask.onclick = function (e) { if (e.target === mask) mask.remove(); };
+    box.querySelector('#kgClogX').onclick = function () { mask.remove(); };
+    var body = box.querySelector('#clog');
+    if (body) body.innerHTML = src ? src.innerHTML : '<p>暂无更新日志</p>';
+  };
+
   function loadSessions() {
     api('/api/sessions').then(function (r) { return r.json(); }).then(function (j) {
       var box = document.getElementById('dwList');
@@ -4554,7 +4582,7 @@ function api(url, opts) {
         var d = el('div', 'dw-item', s.title || '未命名');
         if (s.id === curSid) d.classList.add('active');
         var tm = new Date(s.at || Date.now());
-        d.appendChild(el('small', '', tm.toLocaleString() + ' · ' + s.count + ' 条'));
+        d.appendChild(el('small', '', tm.toLocaleString() + ' · ' + Math.ceil((s.count || 0) / 2) + ' 轮'));
         var more = document.createElement('button');
         more.className = 'dw-more';
         more.dataset.sid = s.id;
@@ -4853,6 +4881,7 @@ function api(url, opts) {
   };
 
   document.getElementById('btnUpd').onclick = function () { checkUpdate(false); };
+  document.getElementById('btnLog').onclick = function (e) { if (e) e.preventDefault(); window.kgChangelog(); };
 
   // ---------- 图片 ----------
   function loadImage(f) {
