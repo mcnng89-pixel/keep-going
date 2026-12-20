@@ -1,5 +1,5 @@
-# Keep Going（Win8.1 / 10 / 11） · 1 MB 的老电脑 AI 助手
-# Keep Going (Win8.1 / 10 / 11) · A 1 MB AI assistant for old computers
+# Keep Going（Win8.1 / 10 / 11） · 100 MB 以内的老电脑 AI 助手
+# Keep Going (Win8.1 / 10 / 11) · A sub-100 MB AI assistant for old computers
 
 > 中文：让每一台电脑都能使用 AI。
 > English: Bringing AI to Every Computer.
@@ -11,8 +11,8 @@
    **Needs internet** — the model runs in the cloud, not locally.
 2. **要自备 API Key**（[platform.deepseek.com](https://platform.deepseek.com) 申请）
    **Bring your own API key** — get one free at platform.deepseek.com.
-3. **不需要显卡** —— 本地只有一个约 500 KB 的程序
-   **No GPU needed** — the local program is only about 500 KB.
+3. **不需要显卡** —— 程序本体约 200 KB；安装包（含 Node + 资源）约 50 MB，整体在 100 MB 以内
+   **No GPU needed** — the app is ~200 KB; the installer (with Node + assets) is around 50 MB, under 100 MB.
 
 ## 📥 下载 / Download
 
